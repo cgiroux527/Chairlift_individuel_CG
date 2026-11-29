@@ -89,8 +89,9 @@ class GraphCompare(ctk.CTkFrame) :
         #Polar=True pour obtenir un plot de style Radar
         graph = figure.add_subplot(111, polar=True)
 
-        #TODO
+        #Placer le premier point en haut (angle à 90 degrés = pi/2)
         graph.set_theta_offset(pi / 2)
+        #Angles dans le sens des aiguilles d'une montre et non commme le cercle trigo
         graph.set_theta_direction(-1)
 
         #Délimiter les valeurs possibles en x (en cercle, avec angles) et en y 
