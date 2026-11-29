@@ -14,9 +14,6 @@ class SelectionLift(ctk.CTkFrame) :
 
         super().__init__(parent, fg_color="transparent")
 
-        #Initialisation de l'instance de Chairlift utilisée pour les calculs
-        self.chairlift = Chairlift()
-
         #Initialisation des attributs aux valeurs de bases
         self.radio_var = IntVar(value=0)
         self.df = df
@@ -102,6 +99,8 @@ class SelectionLift(ctk.CTkFrame) :
             condition_nom_lift = (self.df["name"] == self.choix_lift_csv) & (self.df["countries"] == self.choix_pays) & (self.df["regions"] == self.choix_region)
             self.df_lift_choisi = self.df[condition_nom_lift]
 
+            #Créer une nouvelle instance
+            self.chairlift = Chairlift()
             #Modifier le nom de l'instance Chairlift
             self.chairlift.nom = self.choix_lift_csv
 
@@ -113,8 +112,6 @@ class SelectionLift(ctk.CTkFrame) :
             self.chairlift.definirVitesse(float(self.df_lift_choisi.loc[:,"speed_m_per_s"].item()))
             self.chairlift.definirNombreDePersonnesParChaise(personnes_par_chaise)
             self.chairlift.definirLongueurDuTrajet(longueur)
-
-
             
             #Définir les paramètres à partir de constantes moyennes, car ce sont des paramètres non fournis dans le CSV de OpenSkiData
             self.chairlift.definirTempsDebarquement(TEMPS_EMBARQUEMENTS_CSV[personnes_par_chaise])
@@ -148,6 +145,8 @@ class SelectionLift(ctk.CTkFrame) :
         #Vérifier le choix provenant du créateur 
         if choix != "Remontee Perso" and choix != "Aucune remontee cree" :
             self.choix_lift_cree = choix
+            #Créer une nouvelle instance
+            self.chairlift = Chairlift()
             #Appeler la méthode qui trouve la bonne remontée dans la liste de celles créées
             self.chairlift = self.trouver_lift_cree()
             #La remontée est maintenant choisie
