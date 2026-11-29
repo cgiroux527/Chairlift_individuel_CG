@@ -42,6 +42,9 @@ class SelectionLift(ctk.CTkFrame) :
             self.option_lift_perso.destroy()
             self.option_lift_perso = None
 
+        #S'assurer que le booléen est bien faux
+        self.est_choisi = False
+        
         #Création des 3 OptionMenu, initialiser les pays et en mettre aucun dans les 2 autres. 
         self.option_pays = ctk.CTkOptionMenu(self, command=self.quand_pays, values=self.df["countries"].sort_values().unique().tolist())
         self.option_pays.grid(row=2, column=0, padx=10, pady=(2,3), sticky="nsew")
@@ -131,6 +134,9 @@ class SelectionLift(ctk.CTkFrame) :
             self.option_lift_csv.destroy()
             self.option_lift_csv, self.option_pays, self.option_region = None, None, None
 
+        #S'assurer que le booléen est bien faux
+        self.est_choisi = False
+
         #Récupérer à l'extérieur des plusieurs frames Parentes (j'usqu'à MainApp) la liste des remontées créées
         self.chairlifts_cree = self.master.master.master.get_chairlifts()
         noms_chairlifts_cree = [lift.nom for lift in self.chairlifts_cree]
@@ -141,9 +147,10 @@ class SelectionLift(ctk.CTkFrame) :
         self.option_lift_perso.grid(row=2, column=0, padx=10, pady=3, sticky="nsew")
         self.option_lift_perso.set("Remontee cree") 
 
+
     def quand_lift_perso(self, choix) :
         #Vérifier le choix provenant du créateur 
-        if choix != "Remontee Perso" and choix != "Aucune remontee cree" :
+        if choix != "Remontee cree" and choix != "Aucune remontee cree" :
             self.choix_lift_cree = choix
             #Créer une nouvelle instance
             self.chairlift = Chairlift()
