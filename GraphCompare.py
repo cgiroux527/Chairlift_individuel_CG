@@ -6,6 +6,8 @@ import customtkinter as ctk
 from math import pi
 from pandas import DataFrame
 
+from constantes import COLONNES, COULEURS, BORNES
+
 #Données constantes utilisées pour la création des graphiques
 COULEURS = ["red", "blue", "green", "yellow"]
 

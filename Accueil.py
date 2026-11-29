@@ -1,11 +1,9 @@
 import customtkinter as ctk
 
 from PIL import Image
-
 from tkinter import messagebox
 
-#Constante du nombre de remontées, sera dans le OptionMenu correspondant, ici 4 et plus de rentre pas dans la taille de mon écran, modifier celle-ci pour avoir accès à plus. 2 doit être le minimum.
-NOMBRES_LIFTS = ["2","3"]
+from constantes import NOMBRES_LIFTS
 
 """Classe qui gère l'accueil et donc le choix entre le comparateur et le créateur"""
 class Accueil(ctk.CTkFrame) :

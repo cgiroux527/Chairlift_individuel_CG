@@ -3,9 +3,7 @@ from tkinter import IntVar
 
 from Chairlift import Chairlift
 
-#Différentes constantes pour combler un manque dans le CSV de OpenSkiData
-TEMPS_EMBARQUEMENTS_CSV = {2: 3.0, 3: 3.2, 4: 3.6, 5:4.0, 6: 4.0, 7:4.2, 8: 4.5, 9:5.0, 10: 5.0} #Calcul approximatif basé sur moyennes pour pouvoir utiliser la classe Chairlift (Temps d'embarquement). source : https://www.strmtg.developpement-durable.gouv.fr/en/chairlift-continuous-movement-unidirectional-a131.html?lang=en
-DIST_ENTRE_CHAISES_CSV = 20
+from constantes import TEMPS_EMBARQUEMENTS_CSV, DIST_ENTRE_CHAISES_CSV
 
 """Classe qui gère la sélection d'une seule remontée"""
 class SelectionLift(ctk.CTkFrame) :

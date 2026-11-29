@@ -1,7 +1,6 @@
 import customtkinter as ctk
 
-
-COULEURS = ["red", "blue", "green", "yellow"]
+from constantes import COULEURS
 
 """Classe qui gère l'affichage de l'instance sélectionnée"""
 class AfficherSelection(ctk.CTkFrame) :

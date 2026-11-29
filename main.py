@@ -16,4 +16,4 @@ if __name__ == "__main__" :
 #TODO enlever les selfs inutiles
 #TODO tout bien tester et tester presentation orale
 #TODO constantes entre les différents fichiers
-#TODO on perd le bouton comparer
+#TODO on perd le bouton comparer... pas sur qu'il y a une solution honnetement

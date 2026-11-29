@@ -12,8 +12,7 @@ from math import pi
 
 from PIL import Image
 
-COULEURS = ["red", "blue", "green", "yellow"]
-COLONNES = ["Vitesse", "Taille chaise", "Longueur câble", "Temps trajet", "Capacité"]
+from constantes import COLONNES, COULEURS
 
 """Classe qui gère la page au complet, alors l'appel des instances des autres classes"""
 class PageComparer(ctk.CTkFrame) :
