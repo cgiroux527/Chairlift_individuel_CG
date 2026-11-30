@@ -6,7 +6,7 @@ from constantes import COULEURS
 class AfficherSelection(ctk.CTkScrollableFrame) :
 
     def __init__(self, parent, chairlift, indice) :
-        super().__init__(parent, fg_color="transparent", scrollbar_button_color="#bcc6d0", scrollbar_button_hover_color="#8c8d8f" )
+        super().__init__(parent, fg_color="transparent", scrollbar_button_color="#bcc6d0", scrollbar_button_hover_color="#a8a9aa" )
 
         #Initialiser les paramètres donnés à l'appel de la classe
         self.chairlift = chairlift
