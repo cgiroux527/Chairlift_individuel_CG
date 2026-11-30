@@ -8,11 +8,6 @@ from pandas import DataFrame
 
 from constantes import COLONNES, COULEURS, BORNES
 
-#Données constantes utilisées pour la création des graphiques
-COULEURS = ["red", "blue", "green", "yellow"]
-
-COLONNES = ["Vitesse", "Taille chaise", "Longueur câble", "Temps trajet", "Capacité"]
-BORNES = dict(zip(COLONNES, [[1,10], [1, 10], [1, 9000], [1, 1500], [1, 3500]])) #Trouvé avec les maximums du csv et en faisant des tests de création
 
 """Classe qui gère les différents graphiques affichés"""
 class GraphCompare(ctk.CTkFrame) :
@@ -106,8 +101,14 @@ class GraphCompare(ctk.CTkFrame) :
             valeurs = self.normalisee.iloc[i].values.flatten().tolist()
             #Fermer la ligne sur le graphique en ajoutant la valeur de départ
             valeurs += valeurs[:1]
-            graph.plot(angles, valeurs, linewidth=1, linestyle='solid', color=COULEURS[i]) 
-            graph.fill(angles, valeurs, COULEURS[i], alpha=0.1)
+            #S'il y a assez de couleurs
+            if len(COULEURS) == len(self.df_donnee) :
+                graph.plot(angles, valeurs, linewidth=1, linestyle='solid', color=COULEURS[i]) 
+                graph.fill(angles, valeurs, COULEURS[i], alpha=0.1)
+            #Sinon laisser matplotlib choisir
+            else :
+                graph.plot(angles, valeurs, linewidth=1, linestyle='solid') 
+                graph.fill(angles, valeurs, alpha=0.1)
 
 
     def normaliser_donnees(self) :

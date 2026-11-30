@@ -1,5 +1,5 @@
 
-COULEURS = ["red", "blue", "green", "yellow"]
+COULEURS = ["red", "blue", "green", "yellow", "purple"]
 COLONNES = ["Vitesse", "Taille chaise", "Longueur câble", "Temps trajet", "Capacité"]
 
 #Différentes constantes pour combler un manque dans le CSV de OpenSkiData
@@ -8,5 +8,5 @@ DIST_ENTRE_CHAISES_CSV = 20
 
 BORNES = dict(zip(COLONNES, [[1,10], [1, 10], [1, 9000], [1, 1500], [1, 3500]])) #Trouvé avec les maximums du csv et en faisant des tests de création
 
-#Nombre de remontées, sera dans le OptionMenu correspondant, ici 4 et plus de rentre pas dans la taille de mon écran, modifier celle-ci pour avoir accès à plus. 2 doit être le minimum.
-NOMBRES_LIFTS = ["2","3"]
+#Nombre de remontées à comparer, minimum obligatoire de 2
+NOMBRES_LIFTS = ["2","3","4","5"]

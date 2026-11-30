@@ -49,11 +49,11 @@ class PageComparer(ctk.CTkFrame) :
     
     def creer_widgets(self) :
         #Une frame dans laquelle on place tous les éléments de la première colonnes, rend le expand=True plus facile à gérer, plus prévisible
-        frame_choix = ctk.CTkFrame(self, fg_color="transparent")
-        frame_choix.grid(row=0, column=0, rowspan=self.nb_observer, padx=20, pady=10, sticky="nsew")
+        frame_choix_scrollable = ctk.CTkScrollableFrame(self)
+        frame_choix_scrollable.grid(row=0, column=0, rowspan=self.nb_observer, padx=20, pady=10, sticky="nsew")
 
         #Une frame pour mettre la "maison" et le bouton d'importation ensemble 
-        frame_coin_gauche = ctk.CTkFrame(frame_choix, fg_color="transparent")
+        frame_coin_gauche = ctk.CTkFrame(frame_choix_scrollable, fg_color="transparent")
         frame_coin_gauche.grid(row=0, column= 0, sticky="nsew")
 
         #Bouton pour revenir à l'accueil, celui-ci est transparent et contient une image de maison 
@@ -67,16 +67,16 @@ class PageComparer(ctk.CTkFrame) :
 
         #Ajouter le bon nombre d'instances de SelectionLift dans la liste de ceux-ci 
         for i in range(self.nb_observer) :
-            self.choix.append(SelectionLift(frame_choix, self.df_csv))
+            self.choix.append(SelectionLift(frame_choix_scrollable, self.df_csv, self.master.get_chairlifts()))
             self.choix[i].grid(row=2*(i+1), column=0, sticky="nsew")
 
         #Ajouter le texte "Choix" pour chaque instance de SelectionLift
         for i in range(self.nb_observer) :
-            label_lift = ctk.CTkLabel(frame_choix, text= f"Choix #{i+1}", font=("Arial", 15, "bold"), text_color=COULEURS[i])
+            label_lift = ctk.CTkLabel(frame_choix_scrollable, text= f"Choix #{i+1}", font=("Arial", 15, "bold"), text_color=COULEURS[i] if i < len(COULEURS) else "black")
             label_lift.grid(row=(2*i)+1, column=0, sticky="nsew")
 
         #Bouton qui recommence la comparaison
-        self.bouton_comparer = ctk.CTkButton(frame_choix, text="Comparer", command=self.quand_comparer)
+        self.bouton_comparer = ctk.CTkButton(frame_choix_scrollable, text="Comparer", command=self.quand_comparer)
         self.bouton_comparer.grid(row=2*self.nb_observer+1, column=0, sticky="ns", pady=(15,3), padx=10)
 
     #Méthode appelée pour revenir à l'accueil
@@ -93,7 +93,7 @@ class PageComparer(ctk.CTkFrame) :
             #Afficher la sélection de chacun des choix
             for i in range(self.nb_observer) :
                 self.affichage_choix.append(AfficherSelection(self, self.choix[i].chairlift, i))
-                self.affichage_choix[i].grid(row=i, column=1, sticky="nsew", padx=20, pady=10)
+                self.affichage_choix[i].grid(row=i, column=1, sticky="nsew", padx=20, pady=0)
                 #Ajouter les noms à une liste des noms, pour les graphiques
                 noms.append(self.affichage_choix[i].chairlift.nom)
 

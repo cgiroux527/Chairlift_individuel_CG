@@ -8,13 +8,14 @@ from constantes import TEMPS_EMBARQUEMENTS_CSV, DIST_ENTRE_CHAISES_CSV
 """Classe qui gère la sélection d'une seule remontée"""
 class SelectionLift(ctk.CTkFrame) :
 
-    def __init__(self, parent, df) :
+    def __init__(self, parent, df, chairlifts_cree) :
 
         super().__init__(parent, fg_color="transparent")
 
         #Initialisation des attributs aux valeurs de bases
         self.radio_var = IntVar(value=0)
         self.df = df
+        self.chairlifts_cree = chairlifts_cree
 
         self.choix_pays, self.choix_region = "", ""
         self.option_lift_perso, self.option_lift_csv, self.option_pays, self.option_region = None, None, None, None
@@ -135,8 +136,7 @@ class SelectionLift(ctk.CTkFrame) :
         #S'assurer que le booléen est bien faux
         self.est_choisi = False
 
-        #Récupérer à l'extérieur des plusieurs frames Parentes (j'usqu'à MainApp) la liste des remontées créées
-        self.chairlifts_cree = self.master.master.master.get_chairlifts()
+        #Créer la liste des noms pour l'option menu
         noms_chairlifts_cree = [lift.nom for lift in self.chairlifts_cree]
         noms_chairlifts_cree.sort()
 

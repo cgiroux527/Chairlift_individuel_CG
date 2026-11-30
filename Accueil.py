@@ -34,6 +34,9 @@ class Accueil(ctk.CTkFrame) :
         option_nb_lift.grid(row=0, column=1, padx=(2,10))
         #Initialiser de base à 2
         self.nb_lift = 2
+        
+        #La constante est en string pour les mettre dans l'option menu, transformé en int pour utiliser ses valeurs
+        self.nb_int = [int(n) for n in NOMBRES_LIFTS]
 
         #Configurer l'espace pour les colonnes et lignes de la frame de l'Accueil
         for i in range(3) :
@@ -43,16 +46,14 @@ class Accueil(ctk.CTkFrame) :
     #Appelé pour valider le choix dans l'option menu du comparateur, Nombre de lift sera alors modifié
     def quand_option_nb(self, choix) :
         nb = int(choix)
-        if nb >=2 and nb <= 4 :
+        if nb >= 2 and nb <= max(self.nb_int) :
             self.nb_lift = int(choix)
         else :
             messagebox.showerror(title="Erreur", message="Valeur invalide")
 
     def get_nb_lift(self) :
-        #La constante est en string pour les mettre dans l'option menu, transformé en int pour utiliser ses valeurs
-        nb_int = [int(n) for n in NOMBRES_LIFTS]
         #S'assurer que rien ne déborde le maximum ni le minimum et retourner le nombre de remontées
-        if self.nb_lift >= min(nb_int) and self.nb_lift <= max(nb_int) :
+        if self.nb_lift >= min(self.nb_int) and self.nb_lift <= max(self.nb_int) :
             return self.nb_lift
         else : 
             return 2
