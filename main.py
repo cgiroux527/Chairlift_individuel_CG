@@ -1,10 +1,10 @@
 import os,sys
 """Pour pouvoir avoir les images et le thème avec .exe, il faut rediriger lorsqu'on l'ouvre :"""
 
-#Lorsque c'est l'exécutable :
+#Si c'est l'exécutable :
 if hasattr(sys, "_MEIPASS") :
-    #Déplacer le dossier courant de l'exécutable dans celui-ci
-    os.chdir(sys, '_MEIPASS')
+    #Déplacer le dossier courant de l'exécutable dans celui-ci (_MEIPASS celui de l'exécutable vers ici avec chdir) -> on ajoute donnee avec add-data en buildant
+    os.chdir(sys._MEIPASS)
 
 
 
