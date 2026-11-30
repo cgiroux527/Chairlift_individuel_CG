@@ -13,3 +13,5 @@ if __name__ == "__main__" :
 #TODO enlever les selfs inutiles
 #TODO tout bien tester et tester presentation orale
 #TODO on perd le bouton comparer... pas sur qu'il y a une solution honnetement
+#TODO merge dans main
+#TODO mettre en exe

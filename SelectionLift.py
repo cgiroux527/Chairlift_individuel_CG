@@ -35,7 +35,7 @@ class SelectionLift(ctk.CTkFrame) :
 
 
     def quand_choix_csv(self) :
-        #Si il y avait des OptionMenu provenant du créateur, les détruire
+        #S'il y avait des OptionMenu provenant du choix créateur, les détruire
         if self.option_lift_perso :
             self.option_lift_perso.destroy()
             self.option_lift_perso = None
@@ -120,12 +120,12 @@ class SelectionLift(ctk.CTkFrame) :
             
             self.chairlift.definirNombreDeChaise(longueur/DIST_ENTRE_CHAISES_CSV)
 
-            #La remontée est maintenant bien choisi, alors nous pouvons comparer
+            #mettre le booléen à True, car la remontée est bien choisie
             self.est_choisi = True
 
     
     def quand_choix_perso(self) :
-        #Réinitialiser et détruire les anciennes instances pour les options provenant du CSV
+        #Réinitialiser les anciennes instances et détruire les widgets pour les options provenant du CSV
         if self.option_region and self.option_pays and self.option_lift_csv :
             self.option_pays.destroy()
             self.option_region.destroy()

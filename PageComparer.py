@@ -14,7 +14,7 @@ from PIL import Image
 
 from constantes import COLONNES, COULEURS
 
-"""Classe qui gère la page au complet, alors l'appel des instances des autres classes"""
+"""Classe qui gère la page de comparaison au complet, alors l'appel des instances des autres classes"""
 class PageComparer(ctk.CTkFrame) :
 
     def __init__(self, parent) :
@@ -109,7 +109,7 @@ class PageComparer(ctk.CTkFrame) :
             messagebox.showerror("Erreur ", f"Choisir au moins {self.nb_observer} remontées pour les comparer")
 
     def pret_a_comparer(self) :
-        #S'assurer que pour le nombre choisi chacun des choix a est_choisi = True
+        #Retourne faux dès qu'un des choix n'a pas de remontée bien choisie
         for i in range(self.nb_observer):
             if not self.choix[i].est_choisi:
                 return False
@@ -117,7 +117,7 @@ class PageComparer(ctk.CTkFrame) :
         return True
 
     def detruire_affichages(self) :
-        #Si il y avait des affichages, les détruire et réinitialiser la liste
+        #S'il y avait des affichages, les détruire et réinitialiser la liste
         if len(self.affichage_choix) > 0 :
             for i in range(self.nb_observer) :
                 if self.affichage_choix[i] :
@@ -144,7 +144,7 @@ class PageComparer(ctk.CTkFrame) :
         chemin_exporter = filedialog.asksaveasfilename(defaultextension=".csv", filetypes=[("Fichiers CSV", "*.csv")])
         
         try :
-            #À l'aide de Pandas, mettre tout le DataFrame dans le CSV 
+            #À l'aide de Pandas, mettre tout le DataFrame dans un CSV, au chemin choisi
             df_exporter = self.creer_df_donnee()
             df_exporter.to_csv(chemin_exporter, index=False)
             messagebox.showinfo(title="Reussite", message=f"Fichier a été exporté à : {chemin_exporter}")
@@ -161,7 +161,7 @@ class PageComparer(ctk.CTkFrame) :
                 if self.est_donnee_importee :
                     messagebox.showinfo(title="Réussite", message=f"Le fichier suivant a bien été importé :\n {self.chemin_importer} \nCertaines données peuvent avoir été supprimées pour le bon fonctionnement du comparateur")
                     for choix in self.choix:
-                        #Rendre les radiobuttons de csv fonctionnels si l'importation est réussie
+                        #Rendre les radiobuttons de csv fonctionnels une fois l'importation est réussie
                         choix.radio_button_csv.configure(state="normal")
                         choix.df = self.df_csv
 
