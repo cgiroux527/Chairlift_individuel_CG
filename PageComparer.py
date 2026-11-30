@@ -128,7 +128,7 @@ class PageComparer(ctk.CTkFrame) :
 
         #Détruire le graph s'il existait
         if self.graph is not None : 
-            self.graph.destroy
+            self.graph.destroy()
 
 
     def creer_df_donnee(self) :
@@ -154,6 +154,8 @@ class PageComparer(ctk.CTkFrame) :
     def quand_importer(self) :
         #Choisir le fichier à importer
         self.chemin_importer = filedialog.askopenfilename(defaultextension=".csv", filetypes=[("Fichiers CSV", "*.csv")])
+        #S'assurer que le booléen est à faux, car
+        self.est_donnee_importee = False
         if self.chemin_importer:
             try :
                 #Appeler l'importation
@@ -164,7 +166,10 @@ class PageComparer(ctk.CTkFrame) :
                         #Rendre les radiobuttons de csv fonctionnels une fois l'importation est réussie
                         choix.radio_button_csv.configure(state="normal")
                         choix.df = self.df_csv
-
+                else :
+                    #L'importation a échoué, alors on retourne à l'accueil pour s'assurer de bien tout détruire
+                    self.quand_accueil()
+                    
             except (OSError, ValueError, KeyError) as erreur:
                 messagebox.showerror("Erreur dans l'import", erreur)
 
@@ -176,7 +181,8 @@ class PageComparer(ctk.CTkFrame) :
             #Enlever s'il y a des copies
             self.df_csv = self.df_csv.drop_duplicates()
             #Seulement garder ceux qui contiennent toutes ces colonnes, ce sont celles importantes pour la comparaison
-            self.df_csv = self.df_csv.loc[:,["name", "countries", "regions", "duration_sec", "capacity", "speed_m_per_s","occupancy", "inclined_length_m"]]
+            liste_colonnes_csv = ["name", "countries", "regions", "duration_sec", "capacity", "speed_m_per_s","occupancy", "inclined_length_m"] 
+            self.df_csv = self.df_csv.loc[:, liste_colonnes_csv]
             #Enlever les lignes qui contiennent des NAN ou simplement rien
             self.df_csv = self.df_csv.dropna()
 
@@ -201,9 +207,9 @@ class PageComparer(ctk.CTkFrame) :
             condition_2_noms = self.df_csv["name"].str.contains(";") | self.df_csv["name"].str.contains(",")
             self.df_csv = self.df_csv[~condition_2_noms]
 
-            #Enlever les faux noms de chairlifts (trop courts pour avoir du sens)
-            condition_nom_court = self.df_csv["name"].str.len() > 3
-            self.df_csv = self.df_csv[condition_nom_court]
+            #Enlever les noms non conformes de chairlifts (trop courts pour avoir du sens ou trop longs pour être affichés)
+            condition_noms_len = (self.df_csv["name"].str.len() > 3) & (self.df_csv["name"].str.len() < 20)
+            self.df_csv = self.df_csv[condition_noms_len]
 
             #S'assurer que le nombre de personnes par chaise est correct.
             condition_occupancy = (self.df_csv["occupancy"] >= 2) & (self.df_csv["occupancy"] <= 10)
@@ -217,6 +223,6 @@ class PageComparer(ctk.CTkFrame) :
 
         #Envoyer une erreur si l'importation avec toutes ces conditions échoue
         except Exception as erreur :  
-            messagebox.showerror("Erreur dans le fichier choisi ", f"Assurez vous d'avoir les bonnes colonnes de OpenSkiData : {erreur}")
+            messagebox.showerror("Erreur dans le fichier choisi ", f"Assurez vous d'avoir les bonnes colonnes de OpenSkiData : {liste_colonnes_csv}\nVous allez être redirigé vers l'accueil")
 
 
