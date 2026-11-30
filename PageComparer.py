@@ -27,8 +27,11 @@ class PageComparer(ctk.CTkFrame) :
         #Aller chercher le nombre de remontées observées choisis dans l'accueil
         self.nb_observer = self.master.nb_lift
 
+        #Initialiser les listes et autres attributs
         self.choix = []
         self.affichage_choix = []
+
+        self.graph = None
 
         self.est_donnee_importee = False
 
@@ -46,34 +49,34 @@ class PageComparer(ctk.CTkFrame) :
     
     def creer_widgets(self) :
         #Une frame dans laquelle on place tous les éléments de la première colonnes, rend le expand=True plus facile à gérer, plus prévisible
-        self.frame_choix = ctk.CTkFrame(self, fg_color="transparent")
-        self.frame_choix.grid(row=0, column=0, rowspan=self.nb_observer, padx=20, pady=10, sticky="nsew")
+        frame_choix = ctk.CTkFrame(self, fg_color="transparent")
+        frame_choix.grid(row=0, column=0, rowspan=self.nb_observer, padx=20, pady=10, sticky="nsew")
 
         #Une frame pour mettre la "maison" et le bouton d'importation ensemble 
-        frame_coin_gauche = ctk.CTkFrame(self.frame_choix, fg_color="transparent")
+        frame_coin_gauche = ctk.CTkFrame(frame_choix, fg_color="transparent")
         frame_coin_gauche.grid(row=0, column= 0, sticky="nsew")
 
         #Bouton pour revenir à l'accueil, celui-ci est transparent et contient une image de maison 
         image_accueil = ctk.CTkImage(light_image=Image.open("maison.png"), size=(17,17))
-        self.bouton_accueil = ctk.CTkButton(frame_coin_gauche, image=image_accueil, text="", fg_color="transparent", hover=False, command=self.quand_accueil, width=30, height=30,)
-        self.bouton_accueil.grid(row=0, column=0, sticky="w", pady=5, padx=(10,5))
+        bouton_accueil = ctk.CTkButton(frame_coin_gauche, image=image_accueil, text="", fg_color="transparent", hover=False, command=self.quand_accueil, width=30, height=30,)
+        bouton_accueil.grid(row=0, column=0, sticky="w", pady=5, padx=(10,5))
 
         #Bouton d'importation
-        self.bouton_donnee = ctk.CTkButton(frame_coin_gauche, text="Choisir base donnée", command=self.quand_importer)
-        self.bouton_donnee.grid(row=0, column=1, sticky="ew", pady=5, padx=(5,10))
+        bouton_donnee = ctk.CTkButton(frame_coin_gauche, text="Choisir base donnée", command=self.quand_importer)
+        bouton_donnee.grid(row=0, column=1, sticky="ew", pady=5, padx=(5,10))
 
         #Ajouter le bon nombre d'instances de SelectionLift dans la liste de ceux-ci 
         for i in range(self.nb_observer) :
-            self.choix.append(SelectionLift(self.frame_choix, self.df_csv))
+            self.choix.append(SelectionLift(frame_choix, self.df_csv))
             self.choix[i].grid(row=2*(i+1), column=0, sticky="nsew")
 
         #Ajouter le texte "Choix" pour chaque instance de SelectionLift
         for i in range(self.nb_observer) :
-            label_lift = ctk.CTkLabel(self.frame_choix, text= f"Choix #{i+1}", font=("Arial", 15, "bold"), text_color=COULEURS[i])
+            label_lift = ctk.CTkLabel(frame_choix, text= f"Choix #{i+1}", font=("Arial", 15, "bold"), text_color=COULEURS[i])
             label_lift.grid(row=(2*i)+1, column=0, sticky="nsew")
 
         #Bouton qui recommence la comparaison
-        self.bouton_comparer = ctk.CTkButton(self.frame_choix, text="Comparer", command=self.quand_comparer)
+        self.bouton_comparer = ctk.CTkButton(frame_choix, text="Comparer", command=self.quand_comparer)
         self.bouton_comparer.grid(row=2*self.nb_observer+1, column=0, sticky="ns", pady=(15,3), padx=10)
 
     #Méthode appelée pour revenir à l'accueil
@@ -99,8 +102,8 @@ class PageComparer(ctk.CTkFrame) :
             self.graph.grid(row=0, column=2, rowspan=self.nb_observer, sticky="nsew")
 
             #Bouton d'exportation
-            self.bouton_exporter = ctk.CTkButton(self, text="Exporter le DataFrame", command=self.quand_exporter)
-            self.bouton_exporter.grid(row=self.nb_observer+1, column=0, sticky="ns", pady=(10,15), padx=10)
+            bouton_exporter = ctk.CTkButton(self, text="Exporter le DataFrame", command=self.quand_exporter)
+            bouton_exporter.grid(row=self.nb_observer+1, column=0, sticky="ns", pady=(10,15), padx=10)
       
         else : 
             messagebox.showerror("Erreur ", f"Choisir au moins {self.nb_observer} remontées pour les comparer")
@@ -122,6 +125,10 @@ class PageComparer(ctk.CTkFrame) :
                 else :
                     continue
             self.affichage_choix = []
+
+        #Détruire le graph s'il existait
+        if self.graph is not None : 
+            self.graph.destroy
 
 
     def creer_df_donnee(self) :
