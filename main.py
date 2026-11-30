@@ -7,11 +7,3 @@ if __name__ == "__main__" :
     ctk.set_default_color_theme("midnight.json") #créé par a13xe : https://github.com/a13xe/CTkThemesPack/blob/main/themes/midnight.json
     application = MainApp()
     application.mainloop()
-
-#TODO plus de fonctions???
-#TODO mettre ça dans un meilleur ordre
-#TODO enlever les selfs inutiles
-#TODO tout bien tester et tester presentation orale
-#TODO on perd le bouton comparer... pas sur qu'il y a une solution honnetement
-#TODO merge dans main
-#TODO mettre en exe
