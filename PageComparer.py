@@ -57,7 +57,7 @@ class PageComparer(ctk.CTkFrame) :
         frame_coin_gauche.grid(row=0, column= 0, sticky="nsew")
 
         #Bouton pour revenir à l'accueil, celui-ci est transparent et contient une image de maison 
-        image_accueil = ctk.CTkImage(light_image=Image.open("maison.png"), size=(17,17))
+        image_accueil = ctk.CTkImage(light_image=Image.open("donnee/maison.png"), size=(17,17))
         bouton_accueil = ctk.CTkButton(frame_coin_gauche, image=image_accueil, text="", fg_color="transparent", hover=False, command=self.quand_accueil, width=30, height=30,)
         bouton_accueil.grid(row=0, column=0, sticky="w", pady=5, padx=(10,5))
 

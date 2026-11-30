@@ -18,7 +18,7 @@ class Accueil(ctk.CTkFrame) :
         ctk.CTkLabel(self, text="ELEVATE", font=("Arial", 60, "bold")).grid(row=0, column=0, columnspan=3, padx=20, pady=20, sticky="nsew")
 
         #image centrale dans l'accueil, placée dans un label pour l'afficher
-        img_lift = ctk.CTkImage(light_image=Image.open("skilift.png"), size=(400,400))
+        img_lift = ctk.CTkImage(light_image=Image.open("donnee/skilift.png"), size=(400,400))
         label_img_lift = ctk.CTkLabel(self, image=img_lift, text="")
         label_img_lift.grid(row=1, column=0, padx=20, pady=20, columnspan=3, sticky="nsew")
 
